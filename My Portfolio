@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rajat Choudhary | Cloud Developer</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f6; color: #333; line-height: 1.6; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
+        .card { background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); max-width: 500px; width: 90%; text-align: center; }
+        .profile-img { width: 120px; height: 120px; border-radius: 50%; background: #4285F4; margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center; color: white; font-size: 3rem; font-weight: bold; }
+        h1 { margin: 0; color: #1a73e8; }
+        p { color: #666; margin: 5px 0 20px; }
+        .tag { display: inline-block; background: #e8f0fe; color: #1967d2; padding: 5px 12px; border-radius: 20px; font-size: 0.85rem; margin: 3px; font-weight: 500; }
+        .links { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
+        .btn { text-decoration: none; background: #1a73e8; color: white; padding: 12px; border-radius: 8px; font-weight: bold; transition: 0.3s; }
+        .btn:hover { background: #1557b0; }
+        .secondary { background: #34a853; }
+        .secondary:hover { background: #2d8e47; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="profile-img">RC</div>
+        <h1>Rajat Choudhary [cite: 63]</h1>
+        <p>Cloud Developer & GCP Certified [cite: 64, 70]</p>
+        
+        <div>
+            <span class="tag">GCP</span>
+            <span class="tag">Kubernetes</span>
+            <span class="tag">Docker</span>
+            <span class="tag">CI/CD</span>
+            <span class="tag">Web Accessibility</span>
+        </div>
+
+        <div class="links">
+            <a href="https://github.com/Rajat-Dagar" class="btn" target="_blank">View GitHub Projects [cite: 65]</a>
+            <a href="https://www.linkedin.com/in/rajat-choudhary-5075a9208" class="btn secondary" target="_blank">Connect on LinkedIn [cite: 65]</a>
+        </div>
+    </div>
+</body>
+</html>
