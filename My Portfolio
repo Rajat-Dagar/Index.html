@@ -3,39 +3,184 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rajat Choudhary | Cloud Developer</title>
+    <title>Rajat Choudhary | Cloud Developer Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
     <style>
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f6; color: #333; line-height: 1.6; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
-        .card { background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); max-width: 500px; width: 90%; text-align: center; }
-        .profile-img { width: 120px; height: 120px; border-radius: 50%; background: #4285F4; margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center; color: white; font-size: 3rem; font-weight: bold; }
-        h1 { margin: 0; color: #1a73e8; }
-        p { color: #666; margin: 5px 0 20px; }
-        .tag { display: inline-block; background: #e8f0fe; color: #1967d2; padding: 5px 12px; border-radius: 20px; font-size: 0.85rem; margin: 3px; font-weight: 500; }
-        .links { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
-        .btn { text-decoration: none; background: #1a73e8; color: white; padding: 12px; border-radius: 8px; font-weight: bold; transition: 0.3s; }
-        .btn:hover { background: #1557b0; }
-        .secondary { background: #34a853; }
-        .secondary:hover { background: #2d8e47; }
+        :root {
+            --bg: #0f172a;
+            --card-bg: #1e293b;
+            --accent: #38bdf8; /* Google Cloud Blue */
+            --text-main: #f8fafc;
+            --text-dim: #94a3b8;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            background-color: var(--bg); 
+            color: var(--text-main); 
+            font-family: 'Inter', sans-serif; 
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Smooth Scroll */
+        html { scroll-behavior: smooth; }
+
+        /* Navigation */
+        nav {
+            position: fixed; top: 0; width: 100%; padding: 1.5rem;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(10px); z-index: 1000;
+            display: flex; justify-content: center; gap: 2rem;
+        }
+        nav a { 
+            color: var(--text-dim); text-decoration: none; font-weight: 500; 
+            transition: var(--transition); font-size: 0.9rem;
+        }
+        nav a:hover { color: var(--accent); }
+
+        /* Hero Section */
+        header {
+            height: 100vh; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; text-align: center;
+            padding: 0 1rem; background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%);
+        }
+        .hero-tag { color: var(--accent); font-weight: 600; letter-spacing: 2px; margin-bottom: 1rem; }
+        h1 { font-size: clamp(2.5rem, 8vw, 5rem); font-weight: 800; margin-bottom: 1rem; }
+        .hero-sub { max-width: 600px; color: var(--text-dim); font-size: 1.2rem; }
+
+        /* Sections */
+        section { padding: 80px 10% 40px; max-width: 1200px; margin: 0 auto; }
+        h2 { font-size: 2.5rem; margin-bottom: 3rem; border-left: 5px solid var(--accent); padding-left: 1rem; }
+
+        /* Tech Stack Grid */
+        .tech-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; }
+        .tech-item { 
+            background: var(--card-bg); padding: 1.5rem; border-radius: 12px; 
+            text-align: center; transition: var(--transition); border: 1px solid transparent;
+        }
+        .tech-item:hover { border-color: var(--accent); transform: translateY(-5px); }
+
+        /* Projects */
+        .project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+        .project-card { 
+            background: var(--card-bg); border-radius: 16px; padding: 2rem; 
+            transition: var(--transition); display: flex; flex-direction: column;
+        }
+        .project-card:hover { transform: scale(1.02); box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3); }
+        .project-card h3 { color: var(--accent); margin-bottom: 1rem; }
+        .project-card p { color: var(--text-dim); margin-bottom: 1.5rem; flex-grow: 1; }
+        .github-link { 
+            color: var(--text-main); font-weight: 600; text-decoration: none; 
+            display: inline-flex; align-items: center; gap: 0.5rem;
+        }
+
+        /* Achievements/Experience */
+        .timeline { border-left: 2px solid #334155; padding-left: 2rem; position: relative; }
+        .timeline-item { margin-bottom: 3rem; position: relative; }
+        .timeline-item::before { 
+            content: ''; position: absolute; left: calc(-2rem - 6px); top: 5px;
+            width: 10px; height: 10px; border-radius: 50%; background: var(--accent);
+        }
+        .date { color: var(--accent); font-size: 0.8rem; font-weight: bold; }
+
+        /* Footer */
+        footer { padding: 4rem 1rem; text-align: center; border-top: 1px solid #1e293b; }
+        .social-links a { color: var(--text-dim); margin: 0 1rem; text-decoration: none; font-size: 1.5rem; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            section { padding: 60px 5%; }
+            nav { gap: 1rem; font-size: 0.8rem; }
+        }
     </style>
 </head>
 <body>
-    <div class="card">
-        <div class="profile-img">RC</div>
-        <h1>Rajat Choudhary [cite: 63]</h1>
-        <p>Cloud Developer & GCP Certified [cite: 64, 70]</p>
-        
-        <div>
-            <span class="tag">GCP</span>
-            <span class="tag">Kubernetes</span>
-            <span class="tag">Docker</span>
-            <span class="tag">CI/CD</span>
-            <span class="tag">Web Accessibility</span>
-        </div>
 
-        <div class="links">
-            <a href="https://github.com/Rajat-Dagar" class="btn" target="_blank">View GitHub Projects [cite: 65]</a>
-            <a href="https://www.linkedin.com/in/rajat-choudhary-5075a9208" class="btn secondary" target="_blank">Connect on LinkedIn [cite: 65]</a>
+    <nav>
+        <a href="#about">About</a>
+        <a href="#tech">Tech Stack</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <header>
+        <p class="hero-tag">GCP CERTIFIED CLOUD DEVELOPER</p>
+        <h1>Rajat Choudhary</h1>
+        <p class="hero-sub">Bridging the gap between accessible Frontend design and scalable Cloud infrastructure.</p>
+    </header>
+
+    <section id="about">
+        <h2>Problem Solving & Achievements</h2>
+        <div class="project-grid">
+            <div class="project-card">
+                <h3>Cloud Excellence</h3>
+                <p>GCP Professional Certified[cite: 70, 100]. Successfully debugged GKE CrashLoopBackOff issues and optimized pod resource limits to save infrastructure costs[cite: 41, 60].</p>
+            </div>
+            <div class="project-card">
+                <h3>Frontend Mastery</h3>
+                <p>Certified Frontend Developer specializing in WCAG compliance[cite: 79]. Proven track record of making complex web apps 100% accessible to diverse audiences[cite: 89].</p>
+            </div>
         </div>
-    </div>
+    </section>
+
+    <section id="tech">
+        <h2>Tech Stack</h2>
+        <div class="tech-grid">
+            <div class="tech-item">Google Cloud</div>
+            <div class="tech-item">Kubernetes</div>
+            <div class="tech-item">Docker</div>
+            <div class="tech-item">Terraform</div>
+            <div class="tech-item">Jenkins</div>
+            <div class="tech-item">JavaScript</div>
+            <div class="tech-item">HTML5/CSS3</div>
+            <div class="tech-item">CI/CD</div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2>Featured Projects</h2>
+        <div class="project-grid">
+            <div class="project-card">
+                <h3>Cloud CI/CD Pipeline</h3>
+                <p>Automated deployment of containerized apps to GKE using Jenkins, GitHub, and Terraform for Infrastructure as Code[cite: 111, 114, 115, 116].</p>
+                <a href="https://github.com/Rajat-Dagar" class="github-link">View on GitHub →</a>
+            </div>
+            <div class="project-card">
+                <h3>Containerized ToDo App</h3>
+                <p>A full-stack project built with JS, containerized with Docker, and deployed via GitHub Actions[cite: 118, 121, 122].</p>
+                <a href="https://github.com/Rajat-Dagar" class="github-link">View on GitHub →</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience">
+        <h2>Professional Journey</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <p class="date">DEC 2023 - DEC 2024</p>
+                <h3>Frontend Developer</h3>
+                <p>Magic Software Edtech: Led web accessibility initiatives and built responsive UIs using HTML/CSS/JS[cite: 81, 88, 89, 90].</p>
+            </div>
+            <div class="timeline-item">
+                <p class="date">2023</p>
+                <h3>Digital Media Trainee</h3>
+                <p>Hi-Tech Computer Solutions: Developed foundational skills in responsive design and web standards[cite: 93, 94, 95, 96].</p>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <h2>Let's Connect</h2>
+        <p>Email: rajat@example.com</p>
+        <div class="social-links" style="margin-top: 2rem;">
+            <a href="https://www.linkedin.com/in/rajat-choudhary-5075a9208">LinkedIn</a>
+            <a href="https://github.com/Rajat-Dagar">GitHub</a>
+        </div>
+        <p style="margin-top: 3rem; color: #475569; font-size: 0.8rem;">&copy; 2026 Rajat Choudhary. Built for high performance & accessibility.</p>
+    </footer>
+
 </body>
 </html>
